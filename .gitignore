@@ -1,0 +1,18 @@
+# Secrets -- NEVER commit these
+.env
+*.env
+
+# Runtime state (regenerated each run, not source code)
+positions.json
+risk_state.json
+scan_cache.json
+scan_cursor.json
+active_symbols.json
+strategy_state.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
