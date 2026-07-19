@@ -64,3 +64,20 @@ python backtest_engine.py --days 60 --symbols LINK ETH SOL
 
 Full architecture and risk-control documentation matches the selective
 version; see that repository's README for the module-by-module breakdown.
+
+## Verifying the bot runs
+
+No live trading or credentials required for either check:
+
+```bash
+pip install -r requirements.txt
+
+# 1. Dry-run integration test (fake orders in a sandbox, no real trades):
+python test_dry_run.py          # expect: "ALL 5 TESTS PASSED"
+
+# 2. Strategy backtest against real historical data:
+python backtest_engine.py --days 60 --symbols LINK ETH SOL
+```
+
+To run live, copy `.env.example` to `.env`, fill in ANDX credentials, then
+`python main.py`.
