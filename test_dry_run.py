@@ -517,10 +517,11 @@ assert (
 
 remaining_longs = get_long_symbols()
 
-assert len(remaining_longs) <= (
-    main.MAX_CONCURRENT_POSITIONS - 1
-), (
-    f"Unexpected open positions after stop-loss: "
+# The stopped-out symbol must no longer be held. (Checking the stopped
+# symbol specifically is correct regardless of MAX_CONCURRENT_POSITIONS;
+# an earlier version assumed a 2-position cap and broke at 1 position.)
+assert stop_symbol not in remaining_longs, (
+    f"{stop_symbol} still open after its stop-loss exit: "
     f"{remaining_longs}"
 )
 
